@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NanoBanana Tech - AI论文图生成器</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景粒子效果 -->
+    <div class="particles-bg" id="particles"></div>
+
+    <!-- 头部 -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🍌</span>
+                <span class="logo-text">NanoBanana Tech</span>
+                <span class="logo-subtitle">AI论文图生成器</span>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" onclick="showHelp()" title="帮助">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- Step 1: 上传文档 -->
+        <section class="card step-card" id="step1">
+            <div class="step-indicator">
+                <span class="step-number">1</span>
+                <span class="step-title">上传文档</span>
+            </div>
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+                <input type="file" id="fileInput" accept=".txt,.md,.pdf" hidden>
+                <div class="upload-icon">📄</div>
+                <div class="upload-text">拖拽或点击上传 TXT / MD / PDF 文件</div>
+                <div class="upload-hint">支持论文、研究想法、技术文档等</div>
+            </div>
+            <div class="upload-status" id="uploadStatus" style="display: none;">
+                <div class="status-icon">✓</div>
+                <div class="status-info">
+                    <div class="status-filename" id="statusFilename"></div>
+                    <div class="status-meta">
+                        <span id="statusWordCount"></span> 字 ·
+                        <span id="statusLanguage"></span>
+                    </div>
+                </div>
+                <button class="btn-text" onclick="clearUpload()">重新上传</button>
+            </div>
+        </section>
+
+        <!-- Step 2: 选择生成模式 -->
+        <section class="card step-card" id="step2" style="display: none;">
+            <div class="step-indicator">
+                <span class="step-number">2</span>
+                <span class="step-title">选择生成模式</span>
+            </div>
+            <div class="mode-selector">
+                <div class="mode-card" id="modeTraditional" onclick="selectMode('traditional')">
+                    <div class="mode-icon">📊</div>
+                    <div class="mode-name">传统4种图</div>
+                    <div class="mode-desc">自动规划生成 Pipeline、Architecture、Algorithm、Data Processing 四种标准图</div>
+                    <div class="mode-tags">
+                        <span class="tag">自动规划</span>
+                        <span class="tag">4张图</span>
+                    </div>
+                </div>
+                <div class="mode-card" id="modeMethodology" onclick="selectMode('methodology')">
+                    <div class="mode-icon">🎨</div>
+                    <div class="mode-name">Methodology风格</div>
+                    <div class="mode-desc">选择7种精心设计的风格模板，生成专业的方法论图</div>
+                    <div class="mode-tags">
+                        <span class="tag">7种风格</span>
+                        <span class="tag">自由选择</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: 配置与生成 -->
+        <section class="card step-card" id="step3" style="display: none;">
+            <div class="step-indicator">
+                <span class="step-number">3</span>
+                <span class="step-title">配置与生成</span>
+            </div>
+
+            <!-- 传统模式面板 -->
+            <div class="config-panel" id="traditionalPanel" style="display: none;">
+                <div class="panel-header">
+                    <h3>传统4种图生成</h3>
+                    <p>系统将自动分析文档内容，规划并生成以下4种标准图表</p>
+                </div>
+                <div class="category-grid">
+                    <div class="category-item">
+                        <div class="category-icon">🔄</div>
+                        <div class="category-name">Overall Pipeline</div>
+                        <div class="category-desc">整体方法流程图</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">🏗️</div>
+                        <div class="category-name">Architecture Detail</div>
+                        <div class="category-desc">关键模块架构图</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">📝</div>
+                        <div class="category-name">Algorithm</div>
+                        <div class="category-desc">算法流程图</div>
+                    </div>
+                    <div class="category-item">
+                        <div class="category-icon">📈</div>
+                        <div class="category-name">Data Processing</div>
+                        <div class="category-desc">数据处理流程图</div>
+                    </div>
+                </div>
+                <button class="btn-primary btn-large" onclick="startTraditionalGeneration()">
+                    <span class="btn-icon">⚡</span>
+                    开始生成
+                </button>
+            </div>
+
+            <!-- Methodology风格面板 -->
+            <div class="config-panel" id="methodologyPanel" style="display: none;">
+                <div class="panel-header">
+                    <h3>选择Methodology风格</h3>
+                    <p>选择一种风格模板，系统将根据您的文档内容生成对应风格的方法论图</p>
+                </div>
+                <div class="style-grid" id="styleGrid">
+                    <!-- 风格卡片将通过JS动态加载 -->
+                </div>
+                <button class="btn-primary btn-large" id="methodologyGenerateBtn" onclick="startMethodologyGeneration()" disabled>
+                    <span class="btn-icon">⚡</span>
+                    生成选中风格
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 4: 生成进度与结果 -->
+        <section class="card step-card" id="step4" style="display: none;">
+            <div class="step-indicator">
+                <span class="step-number">4</span>
+                <span class="step-title">生成进度与结果</span>
+            </div>
+
+            <!-- 进度显示 -->
+            <div class="progress-section" id="progressSection">
+                <div class="progress-header">
+                    <span class="progress-status" id="progressStatus">生成中...</span>
+                    <span class="progress-percent" id="progressPercent">0%</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="progress-detail" id="progressDetail">正在准备...</div>
+            </div>
+
+            <!-- 结果展示 -->
+            <div class="result-section" id="resultSection" style="display: none;">
+                <div class="result-header">
+                    <h3>生成完成</h3>
+                    <div class="result-actions">
+                        <button class="btn-secondary" onclick="downloadAll()">
+                            <span>📥</span> 下载全部
+                        </button>
+                        <button class="btn-text" onclick="resetAll()">重新开始</button>
+                    </div>
+                </div>
+                <div class="result-gallery" id="resultGallery">
+                    <!-- 结果图片将通过JS动态加载 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 图片预览模态框 -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <img id="modalImage" src="" alt="预览">
+            <div class="modal-info">
+                <span id="modalTitle"></span>
+                <button class="btn-secondary btn-small" onclick="downloadImage()">下载</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 帮助模态框 -->
+    <div class="modal" id="helpModal" onclick="closeHelpModal()">
+        <div class="modal-content help-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeHelpModal()">×</button>
+            <h2>使用帮助</h2>
+            <div class="help-section">
+                <h3>📄 支持的文件格式</h3>
+                <p>TXT、MD（Markdown）、PDF 格式的论文或研究文档</p>
+            </div>
+            <div class="help-section">
+                <h3>📊 传统4种图</h3>
+                <p>系统自动分析文档，生成标准的论文方法图：</p>
+                <ul>
+                    <li><strong>Overall Pipeline</strong> - 整体方法流程</li>
+                    <li><strong>Architecture Detail</strong> - 架构细节</li>
+                    <li><strong>Algorithm</strong> - 算法流程</li>
+                    <li><strong>Data Processing</strong> - 数据处理</li>
+                </ul>
+            </div>
+            <div class="help-section">
+                <h3>🎨 Methodology风格</h3>
+                <p>7种精心设计的风格模板，适用于不同类型的研究：</p>
+                <ul>
+                    <li><strong>范式转变图</strong> - 新旧方案对比</li>
+                    <li><strong>系统框架图</strong> - 多层架构展示</li>
+                    <li><strong>深度学习架构图</strong> - 神经网络结构</li>
+                    <li><strong>多代理系统图</strong> - Agent协作</li>
+                    <li><strong>双路径路由图</strong> - 决策框架</li>
+                    <li><strong>评估方法论图</strong> - 系统评估流程</li>
+                    <li><strong>医学影像AI图</strong> - 医学AI架构</li>
+                </ul>
+            </div>
+            <div class="help-section">
+                <h3>⚡ 生成时间</h3>
+                <p>每张图片约需30-60秒生成，请耐心等待</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

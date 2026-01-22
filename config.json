@@ -1,0 +1,23 @@
+{
+    "api": {
+        "api_key": "YOUR_API_KEY_HERE",
+        "base_url": "YOUR_API_BASE_URL_HERE",
+        "plan_model": "gemini-3-flash-preview",
+        "image_model": "gemini-3-pro-image-preview"
+    },
+    "output": {
+        "output_dir": "./output",
+        "image_format": "png",
+        "save_manifest": true
+    },
+    "generation": {
+        "default_size": "2048x2048",
+        "quality": 95,
+        "timeout": 180
+    },
+    "style": {
+        "theme": "nature_white_vector",
+        "language": "en",
+        "font_hint": "sans-serif"
+    }
+}

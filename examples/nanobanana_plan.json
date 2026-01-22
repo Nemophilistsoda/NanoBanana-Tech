@@ -1,0 +1,135 @@
+{
+  "paper": {
+    "title": "NanoBanana Tech: AI-Powered Scientific Figure Generation Pipeline",
+    "one_sentence_summary": "An end-to-end pipeline combining LLM planning and multimodal AI for generating publication-quality scientific method figures.",
+    "method_keypoints": [
+      "LLM-based intelligent figure planning",
+      "Standardized Nature-journal style prompt engineering",
+      "Proactive text risk assessment and mitigation",
+      "Robust image generation with retry mechanism"
+    ],
+    "assumptions": [
+      "Multimodal AI can generate vector-style scientific graphics",
+      "Structured prompts improve text rendering quality",
+      "Risk assessment enables proactive quality control"
+    ]
+  },
+  "figures": [
+    {
+      "figure_id": "Fig1",
+      "category": "overall_pipeline",
+      "paper_anchor": "Section 2 Method Overview",
+      "placement_suggestion": "After method introduction, before detailed subsections",
+      "goal": "Show the complete NanoBanana Tech pipeline from research input to figure output",
+      "must_include": ["Input", "Planner", "Builder", "Generator", "Output"],
+      "avoid": ["Complex formulas", "Too many sub-modules", "Overlapping arrows"],
+      "caption_zh": "NanoBanana Tech 整体流程：从研究想法到出版级图表",
+      "caption_en": "NanoBanana Tech pipeline: from research ideas to publication-quality figures",
+      "style": {
+        "background": "pure white",
+        "look": "clean vector, thin consistent strokes, flat design",
+        "icons": "small scientific icons, technical not decorative",
+        "palette": ["teal", "emerald", "sky blue", "coral", "soft orange"]
+      },
+      "text_policy": {
+        "language": "en",
+        "max_words_per_label": 6,
+        "no_rotation": true,
+        "no_wrap": true
+      },
+      "prompt_image": "Create a publication-quality scientific infographic in Nature Energy / Nature Communications style. Ultra-high resolution, pure white background, clean vector illustration.\n\nLayout: Horizontal left-to-right pipeline with 5 main stages connected by arrows.\n\nStages (left to right):\n1. INPUT: Document icon with text lines, labeled 'Research Paper'\n2. PLANNER: Brain/AI icon with gear, labeled 'LLM Planning' (gemini-flash)\n3. BUILDER: Building blocks icon, labeled 'Prompt Builder'\n4. GENERATOR: Image/canvas icon with sparkles, labeled 'Image Gen' (Nano Banana)\n5. OUTPUT: Multiple figure thumbnails, labeled 'Method Figures'\n\nArrows: Consistent rightward arrows (→) between each stage, thin teal color.\n\nBelow the main pipeline, show a small 'Risk Checker' module connected to Builder with a dotted line.\n\nRequired labels: 【Input】【Plan】【Build】【Generate】【Output】\n\nCRITICAL: All text must be perfectly horizontal, flat, crisp, non-garbled, no perspective, no curves, no rotation. Use modern sans-serif font. Style: Nature journal scientific infographic with colorful but not dark palette.",
+      "prompt_negative": "photorealistic, 3D render, dark background, blurry text, warped text, perspective text, curved labels, misspellings, handwritten font, cluttered, noisy",
+      "render": {
+        "size": "2560x1440",
+        "n_images": 1
+      }
+    },
+    {
+      "figure_id": "Fig2",
+      "category": "architecture_detail",
+      "paper_anchor": "Section 2.2 Prompt Engineering Module",
+      "placement_suggestion": "After prompt builder description",
+      "goal": "Detail the internal structure of the Prompt Builder module",
+      "must_include": ["Style Prefix", "Layout", "Labels", "Negative"],
+      "avoid": ["Full prompt text", "Code snippets"],
+      "caption_zh": "Prompt Builder 模块架构：风格前缀、布局模板、标签生成",
+      "caption_en": "Prompt Builder architecture: style prefix, layout templates, and label generation",
+      "style": {
+        "background": "pure white",
+        "look": "clean vector, thin consistent strokes, flat design",
+        "icons": "small technical icons",
+        "palette": ["emerald", "sky blue", "coral", "light purple"]
+      },
+      "text_policy": {
+        "language": "en",
+        "max_words_per_label": 6,
+        "no_rotation": true,
+        "no_wrap": true
+      },
+      "prompt_image": "Create a publication-quality scientific infographic showing the Prompt Builder module architecture.\n\nLayout: Central box labeled 'Prompt Builder' with 4 input components on the left and 1 output on the right.\n\nLeft inputs (stacked vertically):\n1. 'Style Prefix' - document icon with Nature logo hint\n2. 'Layout Template' - grid/layout icon (horizontal, flowchart, card)\n3. 'Chinese Labels' - text icon with 【】brackets\n4. 'Risk Flags' - warning triangle icon\n\nCenter: Large rounded rectangle 'Prompt Builder' with gear icon inside\n\nRight output: 'Final Prompt' - document with checkmark\n\nArrows: From each left component into center, from center to right output.\n\nColor coding: Each input component in different color from palette.\n\nCRITICAL: All text horizontal, clear, non-garbled. Modern sans-serif. Pure white background, clean vector style.",
+      "prompt_negative": "photorealistic, 3D, dark background, blurry text, warped text, curved labels, cluttered",
+      "render": {
+        "size": "2048x2048",
+        "n_images": 1
+      }
+    },
+    {
+      "figure_id": "Fig3",
+      "category": "algorithm_pseudocode",
+      "paper_anchor": "Section 2.3 Text Risk Assessment",
+      "placement_suggestion": "After risk checker description",
+      "goal": "Visualize the text risk checking algorithm as a flowchart",
+      "must_include": ["Start", "Check", "Flag", "Suggest", "End"],
+      "avoid": ["Pseudocode text blocks", "Complex decision trees"],
+      "caption_zh": "文字风险检查算法流程：检测、标记、建议",
+      "caption_en": "Text risk checking algorithm: detect, flag, and suggest mitigations",
+      "style": {
+        "background": "pure white",
+        "look": "clean vector flowchart",
+        "icons": "standard flowchart symbols",
+        "palette": ["teal", "coral", "emerald", "soft orange"]
+      },
+      "text_policy": {
+        "language": "en",
+        "max_words_per_label": 4,
+        "no_rotation": true,
+        "no_wrap": true
+      },
+      "prompt_image": "Create a publication-quality flowchart for text risk checking algorithm.\n\nLayout: Top-to-bottom flowchart with standard symbols.\n\nFlow:\n1. START (rounded rectangle, teal)\n2. 'Count Labels' (rectangle, process)\n3. DECISION diamond: 'Labels > 12?' \n   - Yes → 'Add text_overflow flag' (rectangle, coral)\n   - No → continue\n4. DECISION diamond: 'Label > 6 chars?'\n   - Yes → 'Add long_labels flag' (rectangle, coral)\n   - No → continue\n5. 'Generate Mitigation' (rectangle, emerald)\n6. END (rounded rectangle, teal)\n\nArrows: Consistent downward flow, Yes/No labels on decision branches.\n\nKeep it simple: only 6-7 nodes total. Use numbered circles (①②③) for steps.\n\nCRITICAL: All text horizontal, clear, crisp. No rotated text. Pure white background.",
+      "prompt_negative": "photorealistic, 3D, dark background, blurry, warped text, complex, cluttered, too many nodes",
+      "render": {
+        "size": "2048x2048",
+        "n_images": 1
+      }
+    },
+    {
+      "figure_id": "Fig4",
+      "category": "data_processing",
+      "paper_anchor": "Section 2.1 Intelligent Planning Stage",
+      "placement_suggestion": "After planning stage description",
+      "goal": "Show how research document is transformed into structured JSON spec",
+      "must_include": ["Document", "LLM", "JSON", "Figures"],
+      "avoid": ["Actual JSON code", "Long text excerpts"],
+      "caption_zh": "数据处理流程：从文档到结构化图表规划",
+      "caption_en": "Data processing flow: from document to structured figure specification",
+      "style": {
+        "background": "pure white",
+        "look": "clean vector, data flow diagram",
+        "icons": "document icons, data icons",
+        "palette": ["sky blue", "soft orange", "light purple", "teal"]
+      },
+      "text_policy": {
+        "language": "en",
+        "max_words_per_label": 5,
+        "no_rotation": true,
+        "no_wrap": true
+      },
+      "prompt_image": "Create a publication-quality data flow diagram showing document-to-JSON transformation.\n\nLayout: Two-row horizontal flow.\n\nTop row (Input processing):\n1. 'Paper.md' - document icon (sky blue)\n2. Arrow →\n3. 'LLM Analyzer' - brain icon (soft orange)\n4. Arrow →\n5. 'Structured Data' - database icon (light purple)\n\nBottom row (Output generation):\n1. 'JSON Spec' - code/JSON icon (teal)\n2. Arrow →\n3. 'Figure Specs' - multiple small cards showing Fig1, Fig2, Fig3, Fig4\n\nVertical arrow connecting 'Structured Data' to 'JSON Spec'.\n\nShow sample extracted fields next to Structured Data: title, summary, keypoints (as small labels).\n\nCRITICAL: All text horizontal, clear, non-garbled. Pure white background, clean vector style.",
+      "prompt_negative": "photorealistic, 3D, dark background, blurry text, warped text, actual code, cluttered",
+      "render": {
+        "size": "2560x1440",
+        "n_images": 1
+      }
+    }
+  ]
+}
