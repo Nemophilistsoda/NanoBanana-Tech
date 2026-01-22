@@ -17,7 +17,7 @@
 ### 1. 创建 Conda 环境
 
 ```bash
-cd nano-tech-open-source
+cd nanobanana-tech
 conda env create -f environment.yml
 conda activate nanotech
 ```
