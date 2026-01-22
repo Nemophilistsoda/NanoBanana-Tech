@@ -192,7 +192,7 @@ from nanobanana_tech.core import PromptBuilder, build_prompt, FigureCategory
 # 快速构建
 prompt = build_prompt(
     category=FigureCategory.OVERALL_PIPELINE,
-    goal="展示 SEPER-VRAG 完整流程",
+    goal="展示 YOUR-PROJECT 完整流程",
     must_include=["查询输入", "证据检索", "评分", "融合", "输出"],
     chinese_labels=["查询", "检索", "评分", "验证", "融合", "输出"],
 )
